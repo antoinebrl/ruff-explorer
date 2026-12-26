@@ -1,0 +1,243 @@
+line-length = 120
+extend-exclude = ["**/generated/**", "build/"]
+
+[format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+skip-magic-trailing-comma = true
+
+[lint]
+preview = true
+select = [
+  "A",       # No builtins shadowing
+  "ANN0",    # missing argument annotations, replaces mypy's `disallow_untyped_defs`
+  "ANN2",    # return type annotations on functions/methods
+  "ARG",     # flake8-unused-arguments
+  "B",       # Bugbear
+  "BLE",     # no blind exception
+  "C4",      # comprehension rules
+  "D",       # pydocstyle
+  "DOC",     # pydoclint — extraneous docstring checks (minus missing-* ignores below)
+  "DTZ",     # datetime
+  "E",       # pycodestyle
+  "EXE",     # flake8-executable — shebang checks
+  "F",       # pyflakes
+  "FAST",    # FastAPI rules
+  "FBT003",  # boolean function call is a keyword arg
+  "FLY",     # static str.join() to f-string
+  "FURB",    # refurb
+  "G",       # flake8-logging-format (minus G00* format-string ignores below)
+  "I",       # isort
+  "ICN",     # import conventions
+  "ISC",     # implicit string concatenation
+  "LOG",     # logging
+  "N",       # PEP8 naming
+  "NPY",     # NumPy deprecations and legacy random API
+  "PERF",    # Perflint (minus PERF203 ignore below)
+  "PGH",     # pygrep hooks
+  "PIE",     # flake8-PIE
+  "PLC02",   # Pylint convention — slots, dict/set iteration, maxsplit
+  "PLC0414", # useless-import-alias
+  "PLC2403", # non-ascii-import-name
+  "PLC2801", # unnecessary-dunder-call
+  "PLC3002", # unnecessary-direct-lambda-call
+  "PLE",     # all Pylint errors
+  "PLR01",   # redundant comparisons
+  "PLR02",   # class/static/property method issues
+  "PLR04",   # manual from-import alias
+  "PLR1708", # stop-iteration-return
+  "PLR1711", # useless-return
+  "PLR1722", # sys-exit-alias
+  "PLR173",  # Pylint refactor — min/max & index lookup simplifications
+  "PLR2044", # empty-comment
+  "PLR5501", # collapsible else-if
+  "PLW",     # Pylint warnings (minus ignore below
+  "PT",      # pytest style
+  "RET",     # return rules
+  "RUF001",  # ambiguous-unicode-character-string
+  "RUF002",  # ambiguous-unicode-character-docstring
+  "RUF003",  # ambiguous-unicode-character-comment
+  "RUF005",  # avoid collection literal concatenation
+  "RUF007",  # zip-instead-of-pairwise
+  "RUF008",  # no default mutable in dataclass
+  "RUF009",  # no function call as default in dataclass
+  "RUF010",  # explicit f-string type conversion (!s, !r, !a)
+  "RUF012",  # mutable class attribute without ClassVar
+  "RUF013",  # implicit Optional (default None without | None)
+  "RUF015",  # non-necessary collection for accessing only first element
+  "RUF016",  # invalid-index-type
+  "RUF017",  # quadratic-list-summation
+  "RUF018",  # no assignment in assert
+  "RUF019",  # unnecessary key check before dict lookup
+  "RUF020",  # never-union
+  "RUF022",  # sorted __all__
+  "RUF023",  # unsorted-dunder-slots
+  "RUF024",  # mutable-fromkeys-value
+  "RUF026",  # default-factory-kwarg
+  "RUF027",  # possible f-string without f prefix
+  "RUF028",  # invalid-formatter-suppression-comment
+  "RUF030",  # assert-with-print-message
+  "RUF032",  # decimal-from-float-literal
+  "RUF033",  # post-init-default
+  "RUF034",  # useless-if-else
+  "RUF036",  # None not at the end of type annotation
+  "RUF037",  # unnecessary-empty-iterable-within-deque-call
+  "RUF038",  # redundant-bool-literal
+  "RUF040",  # invalid-assert-message-literal-argument
+  "RUF041",  # unnecessary-nested-literal
+  "RUF043",  # pytest-raises-ambiguous-pattern
+  "RUF046",  # unnecessary int() cast on integer value
+  "RUF047",  # needless-else
+  "RUF048",  # map-int-version-parsing
+  "RUF049",  # dataclass-enum
+  "RUF050",  # unnecessary-if
+  "RUF051",  # if-key-in-dict-del
+  "RUF055",  # unnecessary-regular-expression
+  "RUF056",  # falsy-dict-get-fallback
+  "RUF057",  # unnecessary-round
+  "RUF058",  # starmap-zip
+  "RUF059",  # unused unpacked variable
+  "RUF060",  # in-empty-collection
+  "RUF061",  # legacy-form-pytest-raises
+  "RUF063",  # access-annotations-from-class-dict
+  "RUF066",  # property-without-return
+  "RUF068",  # duplicate-entry-in-dunder-all
+  "RUF069",  # float-equality-comparison
+  "RUF071",  # os-path-commonprefix
+  "RUF072",  # useless-finally
+  "RUF073",  # f-string-percent-format
+  "RUF074",  # incorrect-decorator-order
+  "RUF075",  # fallible-context-manager
+  "RUF100",  # unused noqa directive
+  "RUF101",  # redirected-noqa
+  "RUF102",  # invalid-rule-code
+  "RUF103",  # invalid-suppression-comment
+  "RUF104",  # unmatched-suppression-comment
+  "RUF200",  # invalid-pyproject-toml
+  "SIM",     # flake8-simplify
+  "SLOT",    # __slots__ on str/tuple/namedtuple subclasses
+  "T10",     # no breakpoints
+  "TC004",   # runtime import inside TYPE_CHECKING block
+  "TC005",   # empty TYPE_CHECKING block
+  "TC008",   # unquoted type alias
+  "TD",      # flake8-todos
+  "TID252",  # no relative imports
+  "TRY",     # tryceratops (minus ignores below)
+  "UP",      # pyupgrade
+  "W",       # pycodestyle
+  "YTT",     # python version parsing
+]
+
+extend-safe-fixes = [
+  "C416", # Unnecessary comprehension
+  "C417", # Unnecessary map() usage
+  "C419", # Unnecessary list comprehension
+  "D200", # One-line docstring should fit on one line
+  "PT",   # pytest style
+]
+
+ignore = [
+  "C415",    # Ignored because there is no systematic (unsafe) autofix
+  "COM",     # Rely on formatter
+  "D100",    # undocumented public module
+  "D101",    # undocumented public class
+  "D102",    # undocumented public method
+  "D103",    # undocumented public function
+  "D104",    # undocumented public package
+  "D105",    # undocumented public magic method
+  "D106",    # undocumented public nested class
+  "D107",    # missing docstring in __init__
+  "D203",    # Incompatible with D211
+  "D205",    # blank line between summary and description
+  "D206",    # Ignored because there is no systematic (unsafe) autofix
+  "D212",    # multiline starts at first line. Breaks __init__ docstring starting with "Args:\n". Replaced with D213.
+  "D400",    # Ignored because there is no systematic (unsafe) autofix
+  "D401",    # Ignored because there is no systematic (unsafe) autofix
+  "D402",    # Ignored because there is no systematic (unsafe) autofix
+  "D404",    # Ignored because there is no systematic (unsafe) autofix
+  "D414",    # Ignored because there is no systematic (unsafe) autofix
+  "D415",    # Ignored because there is no systematic (unsafe) autofix
+  "D417",    # Ignored because there is no systematic (unsafe) autofix
+  "D418",    # Ignored because there is no systematic (unsafe) autofix
+  "DOC201",  # docstring-missing-returns
+  "DOC402",  # docstring-missing-yields
+  "DOC501",  # docstring-missing-exception
+  "E203",    # Whitespace before punctuation
+  "E501",    # Line too long (disabled for now because no autofix)
+  "E741",    # Ambiguous variable name (no autofix)
+  "EM1",     # flake8-errmsg (allow string literals/f-strings directly in exception calls)
+  "F822",    # Undefined import (no autofix)
+  "F841",    # Unused variable
+  "FIX",     # flake8-fixme (allow FIXME/TODO/XXX/HACK comments)
+  "G00",     # flake8-logging-format string-formatting rules
+  "ISC001",  # cause conflicts when used with the formatter
+  "N812",    # lower case imported as non-lowercase. Common in PyTorch ecosystem
+  "PERF203", # try-except-in-loop
+  "PIE790",  # All functions and methods must have a body. Use pass or ...
+  "PLR09",   # too-many-* complexity thresholds
+  "PLW0603", # global statement
+  "PLW0717", # too many statements in try block
+  "PLW1514", # open() without explicit encoding
+  "PLW2901", # loop variable overwritten inside loop
+  "PT013",   # Can import pytest sub modules and classes, not just the top level package pytest
+  "PT018",   # Simple assertion in tests
+  "RET504",  # Can define a variable just before returning it. Helps for complex final statements
+  "SIM117",  # Multiple with statements
+  "TD003",   # todo doesn't link to an issue
+  "TRY003",  # raise-vanilla-args
+  "TRY300",  # try-consider-else
+  "UP031",   # String formatting in print statement
+]
+
+unfixable = [
+  "B905", # Calling zip without explicit strict, user should pick strict=True or strict=False
+]
+
+[lint.flake8-annotations]
+mypy-init-return = true
+
+[lint.flake8-builtins]
+builtins-ignorelist = ["format", "compile"]
+
+[lint.flake8-import-conventions]
+banned-from = ["math", "torch.distributed"]
+
+[lint.flake8-import-conventions.extend-aliases]
+"torch.distributed" = "dist"
+
+[lint.flake8-pytest-style]
+fixture-parentheses = true
+mark-parentheses = true
+parametrize-names-type = "csv"
+parametrize-values-row-type = "tuple"
+parametrize-values-type = "list"
+raises-require-match-for = ["*"]
+warns-require-match-for = ["*"]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[lint.isort]
+combine-as-imports = true
+forced-separate = ["tests"]
+split-on-trailing-comma = false
+
+[lint.pep8-naming]
+ignore-names = ["*test__*__*"]
+
+[lint.per-file-ignores]
+"**/tests/**" = [
+  "ARG001", # pytest side-effect fixtures
+  "ARG002", # test doubles / mock method overrides
+  "ARG005", # stub lambdas like `lambda s, e: ...`
+]
+
+[lint.pycodestyle]
+max-doc-length = 120
+
+[lint.pydoclint]
+ignore-one-line-docstrings = true # keeps one-line summaries concise when DOC rules apply
+
+[lint.pydocstyle]
+convention = "google"
+ignore-decorators = ["typing.overload"]
